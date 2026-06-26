@@ -49,7 +49,7 @@ function Page() {
           <StatCard
             label="Active Policy"
             value={overview.activePolicyVersion}
-            icon={<CheckCircleOutline fontSize="small" />}
+            icon={<CheckCircleOutlined fontSize="small" />}
             accent="#10B981"
             hint="Activated 6 days ago"
           />
@@ -210,7 +210,7 @@ function Page() {
                 <HealthRow icon={<SpeedOutlined fontSize="small" />} label="API Latency (p95)" value={`${overview.apiLatencyMs}ms`} status="ok" />
                 <HealthRow icon={<Storage fontSize="small" />} label="Postgres" value="Healthy" status="ok" />
                 <HealthRow icon={<Memory fontSize="small" />} label="Rule Engine" value="Healthy" status="ok" />
-                <HealthRow icon={<ErrorOutline fontSize="small" />} label="Queue Backlog" value="0 messages" status="ok" />
+                <HealthRow icon={<ErrorOutlined fontSize="small" />} label="Queue Backlog" value="0 messages" status="ok" />
               </Stack>
             </CardContent>
           </Card>
