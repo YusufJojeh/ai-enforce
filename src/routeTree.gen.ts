@@ -9,8 +9,50 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as StreamingRouteImport } from './routes/streaming'
+import { Route as RuleEngineRouteImport } from './routes/rule-engine'
+import { Route as PoliciesRouteImport } from './routes/policies'
+import { Route as DecisionsRouteImport } from './routes/decisions'
+import { Route as AuditLogsRouteImport } from './routes/audit-logs'
+import { Route as ArchitectureRouteImport } from './routes/architecture'
+import { Route as AppealsRouteImport } from './routes/appeals'
 import { Route as IndexRouteImport } from './routes/index'
 
+const StreamingRoute = StreamingRouteImport.update({
+  id: '/streaming',
+  path: '/streaming',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RuleEngineRoute = RuleEngineRouteImport.update({
+  id: '/rule-engine',
+  path: '/rule-engine',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoliciesRoute = PoliciesRouteImport.update({
+  id: '/policies',
+  path: '/policies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecisionsRoute = DecisionsRouteImport.update({
+  id: '/decisions',
+  path: '/decisions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuditLogsRoute = AuditLogsRouteImport.update({
+  id: '/audit-logs',
+  path: '/audit-logs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArchitectureRoute = ArchitectureRouteImport.update({
+  id: '/architecture',
+  path: '/architecture',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppealsRoute = AppealsRouteImport.update({
+  id: '/appeals',
+  path: '/appeals',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +61,130 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/appeals': typeof AppealsRoute
+  '/architecture': typeof ArchitectureRoute
+  '/audit-logs': typeof AuditLogsRoute
+  '/decisions': typeof DecisionsRoute
+  '/policies': typeof PoliciesRoute
+  '/rule-engine': typeof RuleEngineRoute
+  '/streaming': typeof StreamingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/appeals': typeof AppealsRoute
+  '/architecture': typeof ArchitectureRoute
+  '/audit-logs': typeof AuditLogsRoute
+  '/decisions': typeof DecisionsRoute
+  '/policies': typeof PoliciesRoute
+  '/rule-engine': typeof RuleEngineRoute
+  '/streaming': typeof StreamingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/appeals': typeof AppealsRoute
+  '/architecture': typeof ArchitectureRoute
+  '/audit-logs': typeof AuditLogsRoute
+  '/decisions': typeof DecisionsRoute
+  '/policies': typeof PoliciesRoute
+  '/rule-engine': typeof RuleEngineRoute
+  '/streaming': typeof StreamingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/appeals'
+    | '/architecture'
+    | '/audit-logs'
+    | '/decisions'
+    | '/policies'
+    | '/rule-engine'
+    | '/streaming'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/appeals'
+    | '/architecture'
+    | '/audit-logs'
+    | '/decisions'
+    | '/policies'
+    | '/rule-engine'
+    | '/streaming'
+  id:
+    | '__root__'
+    | '/'
+    | '/appeals'
+    | '/architecture'
+    | '/audit-logs'
+    | '/decisions'
+    | '/policies'
+    | '/rule-engine'
+    | '/streaming'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppealsRoute: typeof AppealsRoute
+  ArchitectureRoute: typeof ArchitectureRoute
+  AuditLogsRoute: typeof AuditLogsRoute
+  DecisionsRoute: typeof DecisionsRoute
+  PoliciesRoute: typeof PoliciesRoute
+  RuleEngineRoute: typeof RuleEngineRoute
+  StreamingRoute: typeof StreamingRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/streaming': {
+      id: '/streaming'
+      path: '/streaming'
+      fullPath: '/streaming'
+      preLoaderRoute: typeof StreamingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rule-engine': {
+      id: '/rule-engine'
+      path: '/rule-engine'
+      fullPath: '/rule-engine'
+      preLoaderRoute: typeof RuleEngineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/policies': {
+      id: '/policies'
+      path: '/policies'
+      fullPath: '/policies'
+      preLoaderRoute: typeof PoliciesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decisions': {
+      id: '/decisions'
+      path: '/decisions'
+      fullPath: '/decisions'
+      preLoaderRoute: typeof DecisionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/audit-logs': {
+      id: '/audit-logs'
+      path: '/audit-logs'
+      fullPath: '/audit-logs'
+      preLoaderRoute: typeof AuditLogsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/architecture': {
+      id: '/architecture'
+      path: '/architecture'
+      fullPath: '/architecture'
+      preLoaderRoute: typeof ArchitectureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/appeals': {
+      id: '/appeals'
+      path: '/appeals'
+      fullPath: '/appeals'
+      preLoaderRoute: typeof AppealsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,17 +197,14 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppealsRoute: AppealsRoute,
+  ArchitectureRoute: ArchitectureRoute,
+  AuditLogsRoute: AuditLogsRoute,
+  DecisionsRoute: DecisionsRoute,
+  PoliciesRoute: PoliciesRoute,
+  RuleEngineRoute: RuleEngineRoute,
+  StreamingRoute: StreamingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
