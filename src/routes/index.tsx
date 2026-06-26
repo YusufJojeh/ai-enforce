@@ -3,7 +3,7 @@ import {
   Box, Card, CardContent, Typography, Stack, Grid, Divider, LinearProgress,
 } from "@mui/material";
 import {
-  TrendingUp, CheckCircleOutline, ErrorOutline, HourglassEmpty,
+  TrendingUp, CheckCircleOutlined, ErrorOutlined, HourglassEmpty,
   SpeedOutlined, Storage, Memory, GavelOutlined,
 } from "@mui/icons-material";
 import {
