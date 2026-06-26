@@ -103,7 +103,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
                 </ListItemIcon>
                 <ListItemText
                   primary={item.label}
-                  primaryTypographyProps={{ fontSize: 13.5, fontWeight: active ? 600 : 500 }}
+                  slotProps={{ primary: { sx: { fontSize: 13.5, fontWeight: active ? 600 : 500 } } }}
                 />
               </ListItemButton>
             );
@@ -111,7 +111,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
         </List>
       </Box>
       <Box sx={{ p: 2, borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-        <Stack direction="row" spacing={1.25} alignItems="center">
+        <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
           <Avatar sx={{ width: 32, height: 32, bgcolor: "#2E5BFF", fontSize: 13 }}>OA</Avatar>
           <Box sx={{ flex: 1, minWidth: 0 }}>
             <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: "#F8FAFC" }}>ops_admin</Typography>
@@ -130,7 +130,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
           <Drawer
             variant="permanent"
             open
-            PaperProps={{ sx: { width: DRAWER_WIDTH, border: "none" } }}
+            slotProps={{ paper: { sx: { width: DRAWER_WIDTH, border: "none" } } }}
           >
             {drawer}
           </Drawer>
@@ -140,7 +140,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
             open={mobileOpen}
             onClose={() => setMobileOpen(false)}
             ModalProps={{ keepMounted: true }}
-            PaperProps={{ sx: { width: DRAWER_WIDTH, border: "none" } }}
+            slotProps={{ paper: { sx: { width: DRAWER_WIDTH, border: "none" } } }}
           >
             {drawer}
           </Drawer>
