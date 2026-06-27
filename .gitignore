@@ -1,0 +1,16 @@
+node_modules/
+.output/
+dist/
+build/
+coverage/
+.env
+.env.*
+!.env.example
+.vercel/
+.vercel/output/
+.playwright-mcp/
+.wrangler/
+.tanstack/
+logs/
+*.log
+.DS_Store
